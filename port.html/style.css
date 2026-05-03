@@ -1,0 +1,81 @@
+:root {
+    --bg-primary: #0f0f23;
+    --bg-secondary: #1a1a2e;
+    --text-primary: #ffffff;
+    --text-secondary: #b8b8d1;
+    --accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-bg: #242440;
+    --hover: #3a3a5a;
+    --favorite-active: rgba(255, 68, 68, 0.9);
+    --favorite-inactive: rgba(120, 120, 120, 0.6);
+}
+
+.light-theme {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #e2e8f0;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --card-bg: #ffffff;
+    --hover: #f1f5f9;
+    --favorite-active: rgba(255, 68, 68, 0.8);
+    --favorite-inactive: rgba(120, 120, 120, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; transition: all 0.3s ease; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: var(--bg-secondary); box-shadow: 0 4px 20px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
+.nav-brand { font-size: 1.5rem; font-weight: 700; background: var(--accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-menu { display: flex; list-style: none; gap: 2rem; }
+.nav-menu a { padding: 0.75rem 1.5rem; border-radius: 25px; transition: all 0.3s; position: relative; }
+.nav-menu a:hover { background: var(--hover); transform: translateY(-2px); }
+.theme-toggle, .favorites-btn { background: var(--accent); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 25px; cursor: pointer; transition: all 0.3s; margin-left: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.favorites-btn { background: var(--favorite-active); }
+.favorites-btn:hover, .theme-toggle:hover { transform: scale(1.05); }
+
+.hero { background: var(--accent); padding: 6rem 5%; text-align: center; min-height: 70vh; display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>'); }
+.hero h1 { font-size: 3.5rem; margin-bottom: 1rem; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); padding: 1.5rem 3rem; border-radius: 30px; position: relative; z-index: 1; animation: fadeInUp 1s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero p { font-size: 1.3rem; margin-bottom: 2.5rem; max-width: 700px; z-index: 1; }
+.search-container { display: flex; max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.25); border-radius: 50px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 1; }
+.search-input { flex: 1; padding: 1.25rem 2.5rem; border: none; font-size: 1.2rem; background: transparent; color: var(--text-primary); }
+.search-input::placeholder { color: var(--text-secondary); }
+.search-btn { background: rgba(255,255,255,0.4); border: none; padding: 1.25rem 2.5rem; cursor: pointer; transition: all 0.3s; font-size: 1.2rem; }
+.search-btn:hover { background: rgba(255,255,255,0.6); transform: scale(1.05); }
+
+.books-grid, .events, .contacts { padding: 6rem 5%; max-width: 1400px; margin: 0 auto; }
+.books-grid h2, .events h2, .contacts h2 { text-align: center; font-size: 2.8rem; margin-bottom: 4rem; position: relative; }
+.books-grid h2::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--accent); border-radius: 2px; }
+.books-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem; }
+.book-card { background: var(--card-bg); border-radius: 25px; overflow: hidden; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); cursor: pointer; position: relative; opacity: 0; transform: translateY(30px); }
+.book-card.animate { opacity: 1; transform: translateY(0); }
+.book-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+.book-cover { width: 100%; height: 400px; object-fit: cover; transition: transform 0.3s; }
+.book-card:hover .book-cover { transform: scale(1.05); }
+.book-info { padding: 2rem; }
+.book-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.3; }
+.book-author { color: var(--text-secondary); font-size: 1.1rem; }
+.favorite { position: absolute; top: 15px; right: 15px; background: var(--favorite-inactive); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; font-size: 1.2rem; transition: all 0.3s; z-index: 2; }
+.favorite.active { background: var(--favorite-active); animation: pulse 0.6s; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+.event-card { background: var(--card-bg); padding: 2.5rem; border-radius: 25px; text-align: center; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+.event-card:hover { transform: translateY(-10px); border-color: hsl(200, 100%, 50%); }
+
+.contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; text-align: center; }
+.contact-item { background: var(--card-bg); padding: 2.5rem 1.5rem; border-radius: 25px; transition: all 0.3s; }
+.contact-item:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+.contact-item i { font-size: 3rem; color: hsl(200, 100%, 60%); margin-bottom: 1rem; display: block; transition: color 0.3s; }
+.contact-item:hover i { color: hsl(200, 100%, 50%); }
+.contact-item a { font-weight: 600; font-size: 1.1rem; }
+
+@media (max-width: 768px) {
+    .navbar { flex-wrap: wrap; padding: 1rem 2rem; }
+    .nav-menu { gap: 1rem; font-size: 0.95rem; }
+    .hero h1 { font-size: 2.5rem; padding: 1rem 2rem; }
+    .books-container { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+    .books-grid, .events, .contacts { padding: 4rem 2rem; }
+}

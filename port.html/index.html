@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифрова Бібліотека | Єгор Поворинський</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">📚 Цифрова Бібліотека</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#books">Книги</a></li>
+                <li><a href="#events">Події</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="favoritesBtn" class="favorites-btn" style="display:none;">
+                <i class="fas fa-heart"></i> Улюблені (<span id="favoritesCount">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Вітаємо в Цифровій Бібліотеці</h1>
+                <p>25+ популярних книг з реальними обкладинками. Шукайте та додавайте в улюблені!</p>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Пошук: 1984, Шевченко, Harry Potter..." class="search-input">
+                    <button id="searchBtn" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="books" class="books-grid">
+            <h2 id="booksTitle">Популярні книги</h2>
+            <div id="booksContainer" class="books-container">
+                <!-- Книги завантажаться сюди -->
+            </div>
+        </section>
+
+        <section id="events" class="events">
+            <h2>Бібліотечні події</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <h3>Лекція: Українська література 2026</h3>
+                    <p>15 травня, 18:00</p>
+                </div>
+                <div class="event-card">
+                    <h3>Книжковий клуб: Фантастика</h3>
+                    <p>20 травня, 19:00</p>
+                </div>
+                <div class="event-card">
+                    <h3>Автограф-сесія</h3>
+                    <p>25 травня, 17:00</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="contacts">
+            <h2>Зв'яжіться з нами</h2>
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>library@egor.dev</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <a href="https://github.com/egor-povorinsky" target="_blank">GitHub</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="https://linkedin.com/in/egor-povorinsky" target="_blank">LinkedIn</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Ужгород, Zakarpattia, UA</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
